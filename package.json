@@ -1,0 +1,37 @@
+{
+  "name": "typescript-typespec-openapi-zod-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:openapi": "tsp compile typespec",
+    "generate:zod": "openapi-zod-client typespec/generated/openapi.yaml -o generated/api.zod.ts --export-schemas",
+    "generate": "pnpm generate:openapi && pnpm generate:zod",
+    "start": "tsx server/src/index.ts",
+    "dev": "vite client --host --open",
+    "test": "vitest run",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@zodios/core": "^10.9.6",
+    "express": "^4.21.2",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.24",
+    "@types/react-dom": "^18.3.7",
+    "@typespec/compiler": "^1.12.0",
+    "@typespec/http": "^1.12.0",
+    "@typespec/openapi3": "^1.12.0",
+    "@typespec/rest": "^0.82.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "openapi-zod-client": "^1.18.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^5.4.19",
+    "vitest": "^3.0.9"
+  }
+}
